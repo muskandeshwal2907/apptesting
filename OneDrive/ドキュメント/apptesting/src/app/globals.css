@@ -1,0 +1,86 @@
+@import "tailwindcss";
+
+@font-face {
+  font-family: 'Playfair Display';
+  src: url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+}
+
+@font-face {
+  font-family: 'DM Sans';
+  src: url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,opsz,wght@0,9..40,100..1000;1,9..40,100..1000&display=swap');
+}
+
+@theme {
+  --color-aether-bg: #F0F2F5;
+  --color-aether-surface: #FFFFFF;
+  --color-aether-primary: #1A1F2E;
+  --color-aether-accent: #2E3F5C;
+  --color-aether-muted: #8A9BB0;
+  --color-aether-badge: #E8EDF3;
+  
+  --font-serif: "Playfair Display", serif;
+  --font-sans: "DM Sans", sans-serif;
+  
+  --radius-card: 16px;
+  --radius-pill: 999px;
+  
+  --shadow-soft: 0 4px 24px rgba(0,0,0,0.06);
+}
+
+:root {
+  --background: var(--color-aether-bg);
+  --foreground: var(--color-aether-primary);
+}
+
+body {
+  background-color: var(--color-aether-bg);
+  color: var(--color-aether-primary);
+  font-family: var(--font-sans);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  overflow-x: hidden;
+}
+
+h1, h2, h3, h4, h5, h6 {
+  font-family: var(--font-serif);
+}
+
+.uppercase-tracked {
+  text-transform: uppercase;
+  letter-spacing: 0.12em;
+}
+
+.glass-morphism {
+  background: rgba(255, 255, 255, 0.7);
+  backdrop-filter: blur(10px);
+  -webkit-backdrop-filter: blur(10px);
+  border: 1px solid rgba(255, 255, 255, 0.2);
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: var(--color-aether-bg);
+}
+
+::-webkit-scrollbar-thumb {
+  background: var(--color-aether-muted);
+  border-radius: 3px;
+}
+
+@layer utilities {
+  .stagger-fade-in > * {
+    opacity: 0;
+    transform: translateY(10px);
+    animation: fadeIn 0.5s ease-out forwards;
+  }
+
+  @keyframes fadeIn {
+    to {
+      opacity: 1;
+      transform: translateY(0);
+    }
+  }
+}
